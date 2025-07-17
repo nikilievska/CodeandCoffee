@@ -37,6 +37,58 @@ namespace CodeandCoffee.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Coffies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Espresso"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Americano"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Latte"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Cappuccino"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Flat White"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Macchiato"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Mocha"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Affogato"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Cold Brew"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Nitro Cold Brew"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
