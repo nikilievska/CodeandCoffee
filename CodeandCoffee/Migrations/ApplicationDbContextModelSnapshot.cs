@@ -30,9 +30,22 @@ namespace CodeandCoffee.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("ImagePath")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(10, 2)");
 
                     b.HasKey("Id");
 
@@ -42,52 +55,176 @@ namespace CodeandCoffee.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Espresso"
+                            Description = "Strong and rich shot of coffee",
+                            ImagePath = "images/espresso.jpg",
+                            Name = "Espresso",
+                            Price = 2.50m
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Americano"
+                            Description = "Espresso with added hot water",
+                            ImagePath = "images/americano.jpg",
+                            Name = "Americano",
+                            Price = 2.80m
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Latte"
+                            Description = "Espresso with steamed milk",
+                            ImagePath = "images/latte.jpg",
+                            Name = "Latte",
+                            Price = 3.20m
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Cappuccino"
+                            Description = "Espresso with steamed milk and foam",
+                            ImagePath = "images/cappuccino.jpg",
+                            Name = "Cappuccino",
+                            Price = 3.00m
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Flat White"
+                            Description = "Espresso with microfoam",
+                            ImagePath = "images/flatwhite.jpg",
+                            Name = "Flat White",
+                            Price = 3.10m
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Macchiato"
+                            Description = "Espresso with a dash of milk foam",
+                            ImagePath = "images/macchiato.jpg",
+                            Name = "Macchiato",
+                            Price = 2.90m
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Mocha"
+                            Description = "Espresso with chocolate and steamed milk",
+                            ImagePath = "images/mocha.jpg",
+                            Name = "Mocha",
+                            Price = 3.50m
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Affogato"
+                            Description = "Espresso poured over ice cream",
+                            ImagePath = "images/affogato.jpg",
+                            Name = "Affogato",
+                            Price = 3.80m
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Cold Brew"
+                            Description = "Slow-steeped cold coffee",
+                            ImagePath = "images/coldbrew.jpg",
+                            Name = "Cold Brew",
+                            Price = 3.30m
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Nitro Cold Brew"
+                            Description = "Cold brew infused with nitrogen",
+                            ImagePath = "images/nitro.jpg",
+                            Name = "Nitro Cold Brew",
+                            Price = 3.90m
+                        });
+                });
+
+            modelBuilder.Entity("CodeandCoffee.Models.CoffeeIngredient", b =>
+                {
+                    b.Property<int>("CoffeeId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("IngredientId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("CoffeeId", "IngredientId");
+
+                    b.HasIndex("IngredientId");
+
+                    b.ToTable("CoffeeIngredients");
+
+                    b.HasData(
+                        new
+                        {
+                            CoffeeId = 3,
+                            IngredientId = 1
+                        },
+                        new
+                        {
+                            CoffeeId = 4,
+                            IngredientId = 1
+                        },
+                        new
+                        {
+                            CoffeeId = 4,
+                            IngredientId = 2
+                        },
+                        new
+                        {
+                            CoffeeId = 7,
+                            IngredientId = 1
+                        },
+                        new
+                        {
+                            CoffeeId = 7,
+                            IngredientId = 2
+                        },
+                        new
+                        {
+                            CoffeeId = 7,
+                            IngredientId = 3
+                        });
+                });
+
+            modelBuilder.Entity("CodeandCoffee.Models.Ingredient", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Ingredients");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Milk",
+                            Price = 0.50m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Whipped Cream",
+                            Price = 0.70m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Caramel",
+                            Price = 0.60m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Vanilla Syrup",
+                            Price = 0.60m
                         });
                 });
 
@@ -291,6 +428,25 @@ namespace CodeandCoffee.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("CodeandCoffee.Models.CoffeeIngredient", b =>
+                {
+                    b.HasOne("CodeandCoffee.Models.Coffee", "Coffee")
+                        .WithMany("CoffeeIngredients")
+                        .HasForeignKey("CoffeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeandCoffee.Models.Ingredient", "Ingredient")
+                        .WithMany("CoffeeIngredients")
+                        .HasForeignKey("IngredientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Coffee");
+
+                    b.Navigation("Ingredient");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -340,6 +496,16 @@ namespace CodeandCoffee.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("CodeandCoffee.Models.Coffee", b =>
+                {
+                    b.Navigation("CoffeeIngredients");
+                });
+
+            modelBuilder.Entity("CodeandCoffee.Models.Ingredient", b =>
+                {
+                    b.Navigation("CoffeeIngredients");
                 });
 #pragma warning restore 612, 618
         }

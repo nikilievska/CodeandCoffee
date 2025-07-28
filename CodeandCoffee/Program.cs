@@ -1,4 +1,6 @@
 ﻿using CodeandCoffee.Data;
+using CodeandCoffee.Repositories.Implementations;
+using CodeandCoffee.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql.EntityFrameworkCore.PostgreSQL;
@@ -20,6 +22,8 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 // ✅ Identity setup (default)
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
+
+builder.Services.AddScoped<ICoffeeRepository, CoffeeRepository>();
 
 builder.Services.AddControllersWithViews();
 
