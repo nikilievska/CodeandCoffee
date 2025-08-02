@@ -4,11 +4,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CodeandCoffee.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
+    public class ApplicationDbContext : IdentityDbContext
     {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
+
         public DbSet<Coffee> Coffies { get; set; }
         public DbSet<Ingredient> Ingredients { get; set; }
         public DbSet<CoffeeIngredient> CoffeeIngredients { get; set; }
+        public DbSet<Order> Orders { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

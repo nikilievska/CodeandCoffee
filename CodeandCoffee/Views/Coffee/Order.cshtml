@@ -1,0 +1,29 @@
+﻿@model IEnumerable<CodeandCoffee.Models.Order>
+
+<h2>All Orders</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order Id</th>
+            <th>Coffee</th>
+            <th>Sugar Type</th>
+            <th>Sugar Quantity</th>
+            <th>Total Price</th>
+            <th>User</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.Coffee?.Name</td>
+                <td>@order.SugarType ?? "None"</td>
+                <td>@order.SugarQuantity ?? 0</td>
+                <td>$@order.TotalPrice.ToString("F2")</td>
+                <td>@order.UserId</td>
+            </tr>
+        }
+    </tbody>
+</table>
