@@ -5,11 +5,70 @@
 <p><strong>Price:</strong> $@Model.Price</p>
 <img src="~/@Model.ImagePath" alt="@Model.Name" style="width:200px;" />
 
-<h4> Ingredients of the coffee:</h4>
-<ul>
-    @foreach (var ci in Model.CoffeeIngredients)
-    {
-        <li>@ci.Ingredient.Name</li>
-    }
-</ul>
+<h4>Ingredients:</h4>
+@if (Model.CoffeeIngredients != null && Model.CoffeeIngredients.Any())
+{
+    <ul>
+        @foreach (var ci in Model.CoffeeIngredients)
+        {
+            <li>@ci.Ingredient.Name</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No ingredients listed.</p>
+}
 <h4>Add aditional ingredients:</h4>
+
+<form asp-action="PlaceOrder" method="post">
+    <input type="hidden" name="CoffeeId" value="@Model.Id"/>
+
+    <label for="SelectedSugarType">Sugar:</label>
+    <select id="SelectedSugarType" name="SelectedSugarType" class="form-control" required>
+        <option value="">-- Choose sugar type --</option>
+        <option value="White">White</option>
+        <option value="Brown">Brown</option>
+        <option value="No sugar">No sugar</option>
+    </select>
+
+    <div id="sugarQuantityBox" style="display: none; margin-top: 10px;">
+        <label>Sugar Quantity:</label>
+        <button type="button" onclick="changeCount(-1)">−</button>
+        <span id="count">0</span>
+        <input type="hidden" name="SugarQuantity" id="SugarQuantity" value="0" />
+        <button type="button" onclick="changeCount(1)">+</button>
+    </div>
+
+    <br/>
+    <button type="submit" class="btn btn-primary">Order</button>
+</form>
+
+
+
+@section Scripts {
+    <script>
+        const sugarSelect = document.getElementById('SelectedSugarType');
+        const quantityBox = document.getElementById('sugarQuantityBox');
+        const countSpan = document.getElementById('count');
+        const sugarQuantityInput = document.getElementById('SugarQuantity');
+
+        sugarSelect.addEventListener('change', function () {
+            if (this.value && this.value !== "No sugar") {
+                quantityBox.style.display = 'block';
+            } else {
+                quantityBox.style.display = 'none';
+                sugarQuantityInput.value = 0;
+                countSpan.textContent = "0";
+            }
+        });
+
+        function changeCount(delta) {
+            let count = parseInt(countSpan.textContent);
+            count = Math.max(0, count + delta);
+            countSpan.textContent = count;
+            sugarQuantityInput.value = count;
+        }
+    </script>
+}
+
