@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CodeandCoffee.Models.Order>
+
+<h2>My Orders</h2>
+
+@if (!Model.Any())
+{
+    <p>You have not placed any orders yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Coffee Name</th>
+                <th>Sugar Type</th>
+                <th>Sugar Quantity</th>
+                <th>Total Price</th>
+                <th></th> <!-- For Delete -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.UserId</td>
+                    <td>@order.Coffee?.Name</td>
+                    <td>@order.SugarType ?? "-"</td>
+                    <td>@(order.SugarQuantity.HasValue ? order.SugarQuantity.ToString() : "-")</td>
+                    <td>$@order.TotalPrice.ToString("F2")</td>
+                    <td>
+                        <form asp-action="DeleteOrder" asp-route-id="@order.Id" method="post" onsubmit="return confirm('Are you sure?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

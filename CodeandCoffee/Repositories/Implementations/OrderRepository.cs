@@ -3,6 +3,8 @@ using CodeandCoffee.Repositories.Interfaces;
 using CodeandCoffee.Data;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace CodeandCoffee.Repositories.Implementations
 {
@@ -26,5 +28,22 @@ namespace CodeandCoffee.Repositories.Implementations
             return await _context.Orders.Include(o => o.Coffee).ToListAsync();
         }
 
+        public async Task<IEnumerable<Order>> GetOrdersByUserId(string userId)
+        {
+            return await _context.Orders
+                .Include(o => o.Coffee)
+                .Where(o => o.UserId == userId)
+                .ToListAsync();
+        }
+
+        public async Task DeleteOrder(int orderId)
+        {
+            var order = await _context.Orders.FindAsync(orderId);
+            if (order != null)
+            {
+                _context.Orders.Remove(order);
+                await _context.SaveChangesAsync();
+            }
+        }
     }
 }

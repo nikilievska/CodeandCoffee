@@ -6,5 +6,8 @@ namespace CodeandCoffee.Repositories.Interfaces
     {
         Task PlaceOrder(Order order);
         Task<IEnumerable<Order>> GetAllOrders();
+        Task<IEnumerable<Order>> GetOrdersByUserId(string userId);
+        Task DeleteOrder(int orderId);
+
     }
 }

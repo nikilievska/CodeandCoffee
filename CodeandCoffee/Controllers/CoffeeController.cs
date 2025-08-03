@@ -19,6 +19,15 @@ namespace CodeandCoffee.Controllers
         public async Task<IActionResult> Index()
         {
             var coffies = await _coffeeRepository.GetAllCoffees();
+
+            // Get all orders for the current user (or all orders if you want)
+            var userId = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous";
+            var userOrders = await _orderRepository.GetOrdersByUserId(userId); // You need this method in your repo
+
+            // Sum all order prices
+            decimal totalPrice = userOrders.Sum(order => order.TotalPrice);
+
+            TempData["TotalPrice"] = totalPrice.ToString("F2"); // Format as needed
             return View(coffies);
         }
 
@@ -64,7 +73,7 @@ namespace CodeandCoffee.Controllers
             await _orderRepository.PlaceOrder(order);
 
             TempData["SuccessMessage"] = "Your order was placed successfully!";
-
+            TempData["TotalPrice"] = totalPrice.ToString();
             return RedirectToAction("Index");
         }
     }

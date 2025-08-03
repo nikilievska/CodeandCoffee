@@ -27,6 +27,7 @@ builder.Services.AddScoped<ICoffeeRepository, CoffeeRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 
 
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

@@ -1,5 +1,12 @@
 ﻿@model IEnumerable<CodeandCoffee.Models.Coffee>
 
+@if (TempData["TotalPrice"] != null)
+{
+    <div class="alert alert-success">
+        Total Price: @TempData["TotalPrice"]
+    </div>
+}
+
 @if (TempData["SuccessMessage"] != null)
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -7,6 +14,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
+
 
 <div class="coffee-list">
     @foreach (var coffee in Model)
