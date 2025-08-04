@@ -1,10 +1,7 @@
 ﻿@model IEnumerable<CodeandCoffee.Models.Coffee>
 
-@if (TempData["TotalPrice"] != null)
-{
-    <div class="alert alert-success">
-        Total Price: @TempData["TotalPrice"]
-    </div>
+@{
+    ViewData["Title"] = "Coffee Menu";
 }
 
 @if (TempData["SuccessMessage"] != null)
@@ -15,46 +12,49 @@
     </div>
 }
 
+<div class="mb-4 text-end">
+    <a asp-controller="Coffee" asp-action="Create" class="btn btn-success">+ Add New Coffee</a>
+</div>
 
-<div class="coffee-list">
+<div class="row row-cols-1 row-cols-md-3 g-4">
     @foreach (var coffee in Model)
     {
-        <div class="coffee-card">
-            <img src="~/@coffee.ImagePath" alt="@coffee.Name" class="coffee-image" />
-            <h3>@coffee.Name</h3>
-            <p>@coffee.Description</p>
-            <p><strong>Price:</strong> $@coffee.Price</p>
-            <div class="button-group">
-                <a asp-controller="Coffee" asp-action="Details" asp-route-id="@coffee.Id" class="details-button">View Details</a>
-                <a asp-controller="Coffee" asp-action="Edit" asp-route-id="@coffee.Id" class="edit-button">Edit</a>
-                <form asp-controller="Coffee" asp-action="Delete" asp-route-id="@coffee.Id" method="post" class="delete-form" onsubmit="return confirm('Are you sure you want to delete this coffee?');">
-                    <button type="submit" class="delete-button">Delete</button>
-                </form>
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(coffee.ImagePath))
+                {
+                    <img src="@Url.Content(coffee.ImagePath)" class="card-img-top" alt="@coffee.Name" style="height: 200px; object-fit: cover;" />
+                }
+                else
+                {
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <span class="text-muted">No Image</span>
+                    </div>
+                }
+
+                <div class="card-body text-center">
+                    <h5 class="card-title">@coffee.Name</h5>
+                    <p class="card-text">@coffee.Description</p>
+                    <p><strong>Price:</strong> $@coffee.Price</p>
+                </div>
+                <div class="card-footer text-center">
+                    <a asp-controller="Coffee" asp-action="Details" asp-route-id="@coffee.Id" class="btn btn-outline-primary btn-sm me-1">Details</a>
+                    <a asp-controller="Coffee" asp-action="Edit" asp-route-id="@coffee.Id" class="btn btn-outline-secondary btn-sm me-1">Edit</a>
+                    <form asp-controller="Coffee" asp-action="Delete" asp-route-id="@coffee.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this coffee?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                    </form>
+                </div>
             </div>
         </div>
     }
 </div>
 
-<style>
-    .coffee-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .coffee-card {
-        width: 200px;
-        border: 1px solid #ccc;
-        border-radius: 10px;
-        padding: 10px;
-        text-align: center;
-        background-color: #fefefe;
-    }
-
-    .coffee-image {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 8px;
-    }
-</style>
+@if (TempData["TotalPrice"] != null)
+{
+    <div class="text-center mt-5">
+        <div class="bg-danger text-white p-3 rounded" style="max-width: 300px; margin: 0 auto;">
+            <strong>Total Price of Your Orders:</strong> $@TempData["TotalPrice"]
+        </div>
+    </div>
+}

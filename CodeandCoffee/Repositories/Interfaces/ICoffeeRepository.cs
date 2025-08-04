@@ -8,8 +8,8 @@ namespace CodeandCoffee.Repositories.Interfaces
         Task<IEnumerable<Coffee>> GetAllCoffees();
         Task<Coffee> GetCoffeeById(int id);
         //Task<IEnumerable<Coffee>> GetCoffiesByType(int coffeeTypeId);
-        //Task AddCoffee(Coffee coffee);
-        //Task Delete(int id);
-        //Task UpdateCoffee(Coffee coffee);
+        Task Create(Coffee coffee);
+        Task Delete(int id);
+        Task UpdateCoffee(Coffee coffee);
     }
 }

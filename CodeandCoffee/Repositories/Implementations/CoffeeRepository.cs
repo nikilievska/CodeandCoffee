@@ -30,11 +30,11 @@ namespace CodeandCoffee.Repositories.Implementations
             .FirstOrDefaultAsync(c => c.Id == id);
         }
 
-        //public async Task AddCoffee(Coffee coffee)
-        //{
-        //    _context.Coffies.Add(coffee);
-        //    await _context.SaveChangesAsync();
-        //}
+        public async Task Create(Coffee coffee)
+        {
+            _context.Coffies.Add(coffee);
+            await _context.SaveChangesAsync();
+        }
 
         //public async Task<IEnumerable<Coffee>> GetCoffiesByType(int coffeeTypeId)
         //{
@@ -43,45 +43,23 @@ namespace CodeandCoffee.Repositories.Implementations
         //        .Include(b => b.BurgerType)
         //        .ToListAsync();
         //}
-        //public async Task Delete(int id)
-        //{
-        //    var deleteCoffee = _context.Coffies.Find(id);
-        //    _context.Coffies.Remove(deleteCoffee);
-        //    await _context.SaveChangesAsync();
-        //}
+        public async Task Delete(int id)
+        {
+            var deleteCoffee = _context.Coffies.Find(id);
+            _context.Coffies.Remove(deleteCoffee);
+            await _context.SaveChangesAsync();
+        }
 
-
-
-        //public async Task UpdateCoffee(Coffee coffee)
-        //{
-        //    var existingBurger = await _context.Coffies
-        //        .Include(b => b.BurgerIngredients)
-        //        .FirstOrDefaultAsync(b => b.Id == burger.Id);
-
-        //    if (existingBurger != null)
-        //    {
-        //        // Update scalar properties
-        //        existingBurger.Name = burger.Name;
-        //        existingBurger.Price = burger.Price;
-        //        existingBurger.Description = burger.Description;
-        //        existingBurger.BurgerTypeId = burger.BurgerTypeId;
-        //        existingBurger.ImagePath = burger.ImagePath;
-
-        //        // Update ingredients
-        //        _context.burgerIngredients.RemoveRange(existingBurger.BurgerIngredients); // Remove old ingredients
-        //        foreach (var ingredient in burger.BurgerIngredients)
-        //        {
-        //            existingBurger.BurgerIngredients.Add(new BurgerIngredient
-        //            {
-        //                IngredientId = ingredient.IngredientId
-        //            });
-        //        }
-
-        //        await _context.SaveChangesAsync();
-        //    }
-        //}
-
-
-    }
+        public async Task UpdateCoffee(Coffee coffee)
+        {
+            _context.Coffies.Update(coffee);
+            await _context.SaveChangesAsync();
+        }
+    }   
 }
+
+        
+
+
+ 
 

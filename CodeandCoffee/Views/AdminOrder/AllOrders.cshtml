@@ -1,0 +1,38 @@
+﻿@model IEnumerable<CodeandCoffee.Models.Order>
+
+@{
+    ViewData["Title"] = "All Orders (Admin Panel)";
+}
+
+<h2>All Orders (Admin Panel)</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>User ID</th>
+            <th>Coffee</th>
+            <th>Sugar Type</th>
+            <th>Sugar Quantity</th>
+            <th>Total Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.UserId</td>
+                <td>@order.Coffee?.Name</td>
+                <td>@order.SugarType</td>
+                <td>@order.SugarQuantity</td>
+                <td>@order.TotalPrice.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div style="background-color: #ff4d4d; color: white; padding: 1rem; margin-top: 2rem; text-align: center; font-weight: bold; border-radius: 10px;">
+    Total Price of All Orders: @ViewBag.TotalPrice.ToString("C")
+</div>
+

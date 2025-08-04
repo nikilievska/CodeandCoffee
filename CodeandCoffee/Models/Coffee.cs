@@ -17,7 +17,7 @@ namespace CodeandCoffee.Models
         public decimal Price { get; set; }
         [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters.")]
         public string Description { get; set; }
-        [Required(ErrorMessage = "Image path is required.")]
+        //[Required(ErrorMessage = "Image path is required.")]
         public string ImagePath { get; set; }
 
         public ICollection<CoffeeIngredient>? CoffeeIngredients { get; set; }

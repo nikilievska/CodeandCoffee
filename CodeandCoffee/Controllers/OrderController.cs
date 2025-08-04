@@ -17,6 +17,7 @@ public class OrderController : Controller
     {
         var userId = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous";
         var orders = await _orderRepository.GetOrdersByUserId(userId);
+        ViewBag.TotalPrice = orders.Sum(o => o.TotalPrice);
         return View(orders);
     }
 

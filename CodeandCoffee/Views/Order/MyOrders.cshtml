@@ -27,7 +27,7 @@ else
                     <td>@order.Id</td>
                     <td>@order.UserId</td>
                     <td>@order.Coffee?.Name</td>
-                    <td>@order.SugarType ?? "-"</td>
+                    <td>@order.SugarType</td>
                     <td>@(order.SugarQuantity.HasValue ? order.SugarQuantity.ToString() : "-")</td>
                     <td>$@order.TotalPrice.ToString("F2")</td>
                     <td>
@@ -40,5 +40,10 @@ else
             }
         </tbody>
     </table>
+
+    <div style="background-color: #ff4d4d; color: white; padding: 1rem; margin-top: 2rem; text-align: center; font-weight: bold; border-radius: 10px;">
+        Total Price of All Orders: @ViewBag.TotalPrice.ToString("C")
+    </div>
+
 }
 
