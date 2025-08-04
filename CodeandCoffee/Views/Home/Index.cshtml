@@ -1,8 +1,72 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<CodeandCoffee.Models.Coffee>
+
+@{
+    ViewData["Title"] = "Welcome - CodeandCoffee";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero-banner text-center text-white d-flex align-items-center justify-content-center" style="background-image: url('/images/homephoto.png'); height: 60vh; background-size: cover; background-position: center;">
+    <div class="container">
+        <h1 class="display-3 fw-bold">Welcome to CodeandCoffee</h1>
+        <p class="lead">One cup and one line of code — at a time.</p>
+        <a asp-controller="Coffee" asp-action="Index" class="btn btn-primary btn-lg mt-3">Browse Coffees</a>
+    </div>
+</section>
+
+<!-- Add coffee button -->
+<div class="container my-4 text-end">
+    <a asp-controller="Coffee" asp-action="Create" class="btn btn-success">+ Add New Coffee</a>
 </div>
+
+<section class="coffee-listing py-3">
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var coffee in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(coffee.ImagePath))
+                        {
+                            <img src="@Url.Content(coffee.ImagePath)" class="card-img-top" alt="@coffee.Name" style="height: 200px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <span class="text-muted">No Image</span>
+                            </div>
+                        }
+                        <div class="card-body text-center">
+                            <h5 class="card-title">@coffee.Name</h5>
+                            <p class="card-text">@coffee.Description</p>
+                            <p><strong>Price:</strong> $@coffee.Price</p>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a asp-controller="Coffee" asp-action="Details" asp-route-id="@coffee.Id" class="btn btn-outline-primary btn-sm me-1">Details</a>
+                            <a asp-controller="Coffee" asp-action="Edit" asp-route-id="@coffee.Id" class="btn btn-outline-secondary btn-sm me-1">Edit</a>
+                            <form asp-controller="Coffee" asp-action="Delete" asp-route-id="@coffee.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this coffee?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@if (TempData["TotalPrice"] != null)
+{
+    <div class="text-center mt-5">
+        <div class="bg-danger text-white p-3 rounded" style="max-width: 300px; margin: 0 auto;">
+            <strong>Total Price of Your Orders:</strong> $@TempData["TotalPrice"]
+        </div>
+    </div>
+}
+
+<style>
+    .hero-banner {
+        position: relative;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    }
+</style>

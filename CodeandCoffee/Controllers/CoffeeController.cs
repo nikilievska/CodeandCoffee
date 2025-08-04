@@ -23,9 +23,18 @@ namespace CodeandCoffee.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string searchString)
         {
             var coffies = await _coffeeRepository.GetAllCoffees();
+
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                coffies = coffies.
+                Where(c => c.Name.Contains(searchString, StringComparison.OrdinalIgnoreCase)
+                || (c.Description != null &&
+                c.Description.Contains(searchString, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+            }
 
             var userId = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous";
             var userOrders = await _orderRepository.GetOrdersByUserId(userId);
@@ -102,7 +111,7 @@ namespace CodeandCoffee.Controllers
             if (ImageFile != null && ImageFile.Length > 0)
             {
                 var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
-                Directory.CreateDirectory(uploadsFolder); // Ensure folder exists
+                Directory.CreateDirectory(uploadsFolder); 
 
                 var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
                 var filePath = Path.Combine(uploadsFolder, uniqueFileName);
@@ -116,7 +125,7 @@ namespace CodeandCoffee.Controllers
             }
             else
             {
-                coffee.ImagePath = ""; // or handle how you want to deal with missing image
+                coffee.ImagePath = ""; 
             }
 
             try
@@ -155,7 +164,6 @@ namespace CodeandCoffee.Controllers
             dbCoffee.Description = coffee.Description;
             dbCoffee.Price = coffee.Price;
 
-            // Handle photo upload (optional)
             if (ImageFile != null && ImageFile.Length > 0)
             {
                 var uploadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
@@ -172,13 +180,12 @@ namespace CodeandCoffee.Controllers
 
             try
             {
-                await _coffeeRepository.UpdateCoffee(dbCoffee); // assumes this does SaveChangesAsync
+                await _coffeeRepository.UpdateCoffee(dbCoffee); 
                 TempData["SuccessMessage"] = "Coffee updated successfully!";
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                // Optionally add logging here
                 ModelState.AddModelError("", "An error occurred while updating the coffee.");
                 return View(coffee);
             }

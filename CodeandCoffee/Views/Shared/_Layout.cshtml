@@ -28,11 +28,15 @@
                         </li>
                     </ul>
 
+                    <!-- Added Search Form -->
+                    <form asp-controller="Coffee" asp-action="Index" method="get" class="d-flex me-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search coffees" aria-label="Search" name="searchString" />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+
                     <div class="d-flex align-items-center gap-2">
                         <a class="btn btn-outline-primary" asp-controller="Order" asp-action="MyOrders">My Orders</a>
-
                         <a class="btn btn-outline-primary" asp-controller="AdminOrder" asp-action="AllOrders">All Orders</a>
-
                         <partial name="_LoginPartial" />
                     </div>
 
@@ -52,7 +56,6 @@
             &copy; 2025 - CodeandCoffee - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
-
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
