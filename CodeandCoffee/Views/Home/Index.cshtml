@@ -1,17 +1,18 @@
-﻿@model IEnumerable<CodeandCoffee.Models.Coffee>
+﻿@model CodeandCoffee.Models.CoffeeViewModel
 
 @{
     ViewData["Title"] = "Welcome - CodeandCoffee";
 }
-
-<section class="hero-banner text-center text-white d-flex align-items-center justify-content-center" style="background-image: url('/images/homephoto.png'); height: 60vh; background-size: cover; background-position: center;">
-    <div class="container">
-        <h1 class="display-3 fw-bold">Welcome to CodeandCoffee</h1>
-        <p class="lead">One cup and one line of code — at a time.</p>
-        <a asp-controller="Coffee" asp-action="Index" class="btn btn-primary btn-lg mt-3">Browse Coffees</a>
-    </div>
-</section>
-
+@if (Model.SelectedRole != "Admin")
+{
+    <section class="hero-banner text-center text-white d-flex align-items-center justify-content-center" style="background-image: url('/images/homephoto.png'); height: 60vh; background-size: cover; background-position: center;">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Welcome to CodeandCoffee</h1>
+            <p class="lead">One cup and one line of code — at a time.</p>
+            <a asp-controller="Coffee" asp-action="Index" class="btn btn-primary btn-lg mt-3">Browse Coffees</a>
+        </div>
+    </section>
+}
 <!-- Add coffee button -->
 <div class="container my-4 text-end">
     <a asp-controller="Coffee" asp-action="Create" class="btn btn-success">+ Add New Coffee</a>
@@ -20,7 +21,7 @@
 <section class="coffee-listing py-3">
     <div class="container">
         <div class="row row-cols-1 row-cols-md-3 g-4">
-            @foreach (var coffee in Model)
+            @foreach (var coffee in Model.Coffees)
             {
                 <div class="col">
                     <div class="card h-100 shadow-sm">

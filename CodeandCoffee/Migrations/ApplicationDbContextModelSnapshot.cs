@@ -254,6 +254,8 @@ namespace CodeandCoffee.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CoffeeId");
+
                     b.ToTable("Orders");
                 });
 
@@ -400,12 +402,10 @@ namespace CodeandCoffee.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("ProviderKey")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("text");
@@ -442,12 +442,10 @@ namespace CodeandCoffee.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Value")
                         .HasColumnType("text");
@@ -474,6 +472,17 @@ namespace CodeandCoffee.Migrations
                     b.Navigation("Coffee");
 
                     b.Navigation("Ingredient");
+                });
+
+            modelBuilder.Entity("CodeandCoffee.Models.Order", b =>
+                {
+                    b.HasOne("CodeandCoffee.Models.Coffee", "Coffee")
+                        .WithMany()
+                        .HasForeignKey("CoffeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Coffee");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

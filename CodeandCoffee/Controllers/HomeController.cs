@@ -23,17 +23,42 @@ namespace CodeandCoffee.Controllers
 
         public async Task<IActionResult> Index()
         {
-            IEnumerable<Coffee> coffees = await _coffeeRepository.GetAllCoffees();
+            var coffees = await _coffeeRepository.GetAllCoffees();
+
+            // Get current user role - adjust this as per your auth logic
+            string selectedRole = "Anonymous";
+
+            if (User.Identity.IsAuthenticated)
+            {
+                var user = User; // or use UserManager if injected and available
+                                 // You need to inject UserManager<IdentityUser> in your controller if you want to get roles from DB.
+                                 // For now, you can just use User.IsInRole or pass the role from elsewhere.
+
+                if (User.IsInRole("Admin"))
+                {
+                    selectedRole = "Admin";
+                }
+                else if (User.IsInRole("User"))
+                {
+                    selectedRole = "User";
+                }
+            }
+
+            var viewModel = new CoffeeViewModel
+            {
+                Coffees = coffees.ToList(),
+                SelectedRole = selectedRole
+            };
 
             var userId = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous";
             var userOrders = await _orderRepository.GetOrdersByUserId(userId);
 
             decimal totalPrice = userOrders.Sum(order => order.TotalPrice);
-
             TempData["TotalPrice"] = totalPrice.ToString("F2");
 
-            return View(coffees);
+            return View(viewModel);
         }
+
 
         public IActionResult Privacy()
         {
