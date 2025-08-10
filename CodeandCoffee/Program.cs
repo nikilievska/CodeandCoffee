@@ -1,4 +1,5 @@
 ﻿using CodeandCoffee.Data;
+using CodeandCoffee.Models;
 using CodeandCoffee.Repositories.Implementations;
 using CodeandCoffee.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
@@ -18,9 +19,13 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
            .EnableDetailedErrors());
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
 
 // ✅ Identity setup (default)
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddScoped<ICoffeeRepository, CoffeeRepository>();
