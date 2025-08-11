@@ -82,10 +82,9 @@ namespace CodeandCoffee.Controllers
             if (coffee == null)
                 return NotFound();
 
-            // Calculate total price, example:
+            // Calculate total price
             decimal totalPrice = coffee.Price;
 
-            // Add price for sugar quantity if needed, example (assume 0.1 per sugar unit)
             totalPrice += SugarQuantity * 0.1m;
 
             var order = new Order
@@ -154,12 +153,11 @@ namespace CodeandCoffee.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Coffee coffee, IFormFile? ImageFile)
         {
-            // Get the current coffee from DB
             var dbCoffee = await _coffeeRepository.GetCoffeeById(coffee.Id);
             if (dbCoffee == null)
                 return NotFound();
 
-            // Update fields
+            // update fields
             dbCoffee.Name = coffee.Name;
             dbCoffee.Description = coffee.Description;
             dbCoffee.Price = coffee.Price;

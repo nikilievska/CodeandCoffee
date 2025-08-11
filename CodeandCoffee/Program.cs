@@ -37,6 +37,7 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
+
 var app = builder.Build();
 
 // Configure HTTP request pipeline
@@ -74,11 +75,10 @@ using (var scope = app.Services.CreateScope())
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Setup default route and razor pages
+app.MapRazorPages();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapRazorPages();
 
 app.Run();

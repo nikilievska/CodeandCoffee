@@ -25,14 +25,11 @@ namespace CodeandCoffee.Controllers
         {
             var coffees = await _coffeeRepository.GetAllCoffees();
 
-            // Get current user role - adjust this as per your auth logic
             string selectedRole = "Anonymous";
 
             if (User.Identity.IsAuthenticated)
             {
-                var user = User; // or use UserManager if injected and available
-                                 // You need to inject UserManager<IdentityUser> in your controller if you want to get roles from DB.
-                                 // For now, you can just use User.IsInRole or pass the role from elsewhere.
+                var user = User; 
 
                 if (User.IsInRole("Admin"))
                 {
